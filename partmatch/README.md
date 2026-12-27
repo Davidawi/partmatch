@@ -65,18 +65,19 @@ Example using `psql`:
 ```bash
 psql -U postgres -d partmatch_db -f db.sql
 ```
-
 ## Verification
 
-Run the following checks manually after creating the tables. Use invented test data only.
+The database was tested successfully using pgAdmin 4.
 
-1. **Valid insert:** Insert a buyer, a supplier, a vehicle model, a vehicle, a part, a supplier inventory listing, and a compatible vehicle-part pair. These inserts should succeed when the referenced records exist.
-2. **Required field check:** Attempt to insert a user without an email address. PostgreSQL should reject the row because `email` is `NOT NULL`.
-3. **Unique value check:** Attempt to register a second user with the same email address. PostgreSQL should reject the duplicate.
-4. **Foreign key check:** Attempt to create a vehicle with a `vehicle_model_id` that does not exist. PostgreSQL should reject the row.
-5. **Value constraint check:** Attempt to insert a supplier inventory row with a negative quantity or a zero/negative price. PostgreSQL should reject the invalid value.
+The following data integrity checks were performed:
 
-Record the actual results you observe when you run these checks in your local PostgreSQL database before submitting the assignment.
+1. Valid user insertion: Successfully inserted a supplier.
+2. NOT NULL constraint: PostgreSQL rejected a user without a full name.
+3. UNIQUE constraint: PostgreSQL rejected a duplicate email address.
+4. CHECK constraint: PostgreSQL rejected an invalid account type (ADMIN).
+5. FOREIGN KEY constraint: PostgreSQL rejected a vehicle referencing a nonexistent user ID.
+
+All five tests produced the expected results.
 
 ## Future Development
 
